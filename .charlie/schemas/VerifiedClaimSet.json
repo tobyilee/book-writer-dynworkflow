@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "VerifiedClaimSet",
+  "title": "VerifiedClaimSet",
+  "description": "fact-verifier (3-vote gate) -> chapter-writer. Per-chapter set of claims that survived adversarial verification. NOTE: in .claude/workflows/ebook.js this is assembled in code (claimsByChapter, ~line 419) from surviving claims, not validated via a single agent({schema}) call; this file documents that runtime shape. Per-vote verdicts use FACT_VERDICT_SCHEMA.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["chapterId", "claims"],
+  "properties": {
+    "chapterId": { "type": "string", "description": "Matches a chapter id from BookOutline." },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "quote", "url", "citation", "vote"],
+        "properties": {
+          "claim": { "type": "string", "description": "The verified factual assertion." },
+          "quote": { "type": "string", "description": "Verbatim supporting passage." },
+          "url": { "type": "string", "description": "Source URL backing the claim." },
+          "citation": { "type": "string", "description": "Inline citation marker, e.g. '[<url>]'." },
+          "vote": { "type": "string", "description": "Survival tally as 'approve-refute', e.g. '3-0'." }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "RawSourceBundle",
+  "title": "RawSourceBundle",
+  "description": "research-collector -> fact-verifier. Exact mirror of RAW_SOURCE_BUNDLE_SCHEMA in .claude/workflows/ebook.js (runtime SSOT). One bundle per chapter; raw sources with extracted claims, no synthesis.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["chapterId", "sources"],
+  "properties": {
+    "chapterId": { "type": "string", "description": "Matches a chapter id from BookOutline." },
+    "sources": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "claims"],
+        "properties": {
+          "url": { "type": "string" },
+          "title": { "type": "string" },
+          "publishDate": { "type": "string", "description": "Publish/retrieval date as a free string." },
+          "sourceType": { "enum": ["primary", "secondary", "reference", "blog", "forum", "unknown"] },
+          "claims": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["claim", "quote"],
+              "properties": {
+                "claim": { "type": "string", "description": "An atomic factual assertion drawn from the source." },
+                "quote": { "type": "string", "description": "Verbatim supporting passage from the source." }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

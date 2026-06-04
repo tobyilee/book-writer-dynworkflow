@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "BookMetadata",
+  "title": "BookMetadata",
+  "description": "plan-architect -> epub-packager. The metadata object carried inside BookOutline (BOOK_OUTLINE_SCHEMA.metadata in .claude/workflows/ebook.js, runtime SSOT). epub-packager reads outline.metadata directly. camelCase.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "author", "language"],
+  "properties": {
+    "title": { "type": "string" },
+    "author": { "type": "string" },
+    "language": { "type": "string", "description": "BCP-47 code, e.g. 'en' or 'ko'." },
+    "subtitle": { "type": "string" },
+    "description": { "type": "string", "description": "Used as EPUB dc:description." },
+    "identifier": { "type": "string", "description": "EPUB dc:identifier (uid) when supplied." }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "ApprovedChapter",
+  "title": "ApprovedChapter",
+  "description": "manuscript-reviewer (gate) -> epub-packager. A ChapterDraft that passed adversarial review, kept in outline order for a stable spine. NOTE: assembled in code in .claude/workflows/ebook.js (approvedChapters, ~line 505); shape equals ChapterDraft. Review pass/reject is expressed via REVIEW_VERDICT_SCHEMA, not embedded here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["chapterId", "title", "body", "format", "citationsUsed"],
+  "properties": {
+    "chapterId": { "type": "string", "description": "Matches a chapter id from BookOutline." },
+    "title": { "type": "string" },
+    "body": { "type": "string", "description": "Approved chapter body (xhtml or markdown)." },
+    "format": { "enum": ["xhtml", "markdown"] },
+    "citationsUsed": { "type": "array", "items": { "type": "string" } }
+  }
+}

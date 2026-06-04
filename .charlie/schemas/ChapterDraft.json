@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "ChapterDraft",
+  "title": "ChapterDraft",
+  "description": "chapter-writer -> manuscript-reviewer. Exact mirror of CHAPTER_DRAFT_SCHEMA in .claude/workflows/ebook.js (runtime SSOT). camelCase.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["chapterId", "title", "body", "format", "citationsUsed"],
+  "properties": {
+    "chapterId": { "type": "string", "description": "Matches a chapter id from BookOutline." },
+    "title": { "type": "string" },
+    "body": { "type": "string", "description": "Full chapter body. Prefer EPUB3-ready XHTML; markdown acceptable." },
+    "format": { "enum": ["xhtml", "markdown"], "description": "Declared format of body." },
+    "citationsUsed": { "type": "array", "items": { "type": "string" }, "description": "Citation markers actually placed in the body." }
+  }
+}

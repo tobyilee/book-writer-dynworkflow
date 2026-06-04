@@ -1,0 +1,137 @@
+{
+  "build_id": "ebook-build-2026-06-04",
+  "mode": "new",
+  "created_at": "2026-06-04",
+  "pattern": "producer-verifier",
+  "design_score": 70,
+  "agents": [
+    "plan-architect",
+    "research-collector",
+    "fact-verifier",
+    "chapter-writer",
+    "manuscript-reviewer",
+    "epub-packager"
+  ],
+  "skills": [
+    "ebook-harness"
+  ],
+  "workflows": [
+    "ebook"
+  ],
+  "schemas": [
+    "BookOutline",
+    "RawSourceBundle",
+    "VerifiedClaimSet",
+    "ChapterDraft",
+    "ApprovedChapter",
+    "BookMetadata"
+  ],
+  "artifacts": [
+    {
+      "kind": "schema",
+      "name": "BookOutline",
+      "path": ".charlie/schemas/BookOutline.json",
+      "status": "registered"
+    },
+    {
+      "kind": "schema",
+      "name": "RawSourceBundle",
+      "path": ".charlie/schemas/RawSourceBundle.json",
+      "status": "registered"
+    },
+    {
+      "kind": "schema",
+      "name": "VerifiedClaimSet",
+      "path": ".charlie/schemas/VerifiedClaimSet.json",
+      "status": "registered"
+    },
+    {
+      "kind": "schema",
+      "name": "ApprovedChapter",
+      "path": ".charlie/schemas/ApprovedChapter.json",
+      "status": "registered"
+    },
+    {
+      "kind": "schema",
+      "name": "ChapterDraft",
+      "path": ".charlie/schemas/ChapterDraft.json",
+      "status": "pending_fix"
+    },
+    {
+      "kind": "schema",
+      "name": "BookMetadata",
+      "path": ".charlie/schemas/BookMetadata.json",
+      "status": "pending_fix"
+    },
+    {
+      "kind": "agent",
+      "name": "plan-architect",
+      "path": ".claude/agents/plan-architect.md",
+      "status": "pending_fix"
+    },
+    {
+      "kind": "agent",
+      "name": "research-collector",
+      "path": ".claude/agents/research-collector.md",
+      "status": "pending_fix"
+    },
+    {
+      "kind": "agent",
+      "name": "fact-verifier",
+      "path": ".claude/agents/fact-verifier.md",
+      "status": "pending_fix"
+    },
+    {
+      "kind": "agent",
+      "name": "chapter-writer",
+      "path": ".claude/agents/chapter-writer.md",
+      "status": "pending_fix"
+    },
+    {
+      "kind": "agent",
+      "name": "manuscript-reviewer",
+      "path": ".claude/agents/manuscript-reviewer.md",
+      "status": "pending_fix"
+    },
+    {
+      "kind": "agent",
+      "name": "epub-packager",
+      "path": ".claude/agents/epub-packager.md",
+      "status": "pending_fix"
+    },
+    {
+      "kind": "workflow",
+      "name": "ebook",
+      "path": ".claude/workflows/ebook.js",
+      "status": "pending_fix"
+    },
+    {
+      "kind": "trigger-skill",
+      "name": "ebook-harness",
+      "path": ".claude/skills/ebook-harness/SKILL.md",
+      "status": "pending_fix"
+    },
+    {
+      "kind": "manifest",
+      "name": "manifest",
+      "path": ".charlie/manifest.json",
+      "status": "pending_fix"
+    }
+  ],
+  "registration": {
+    "build_id": "ebook-build-2026-06-04",
+    "mode": "new",
+    "pattern": "producer-verifier",
+    "design_score": 70,
+    "verify_summary": {
+      "total": 15,
+      "registered": 4,
+      "pending_fix": 11
+    },
+    "drift": {
+      "seen": 0,
+      "resolved": true,
+      "note": "Audit reported 0 drift (no orphan_file / dangling_ref / version_skew); manifest registry matches on-disk artifacts. SSOT in sync."
+    }
+  }
+}

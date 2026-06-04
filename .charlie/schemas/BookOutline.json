@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "BookOutline",
+  "title": "BookOutline",
+  "description": "plan-architect -> research-collector & chapter-writer & epub-packager. Exact mirror of BOOK_OUTLINE_SCHEMA in .claude/workflows/ebook.js (runtime SSOT). camelCase.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["metadata", "chapters"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "author", "language"],
+      "properties": {
+        "title": { "type": "string" },
+        "author": { "type": "string" },
+        "language": { "type": "string", "description": "BCP-47 code, e.g. 'en' or 'ko'." },
+        "subtitle": { "type": "string" },
+        "description": { "type": "string" },
+        "identifier": { "type": "string" }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "learningObjectives", "coreArguments", "researchQueries"],
+        "properties": {
+          "id": { "type": "string", "description": "Stable chapter id, e.g. 'ch1'." },
+          "title": { "type": "string" },
+          "learningObjectives": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "coreArguments": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "researchQueries": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "type": "string" } }
+        }
+      }
+    },
+    "arc": { "type": "string", "description": "Optional one-line description of the chapter arc." }
+  }
+}
